@@ -370,10 +370,13 @@ DPAPI 加密与本机账户绑定，重新配置一次 Key 即可。
 ### 7.6 开发与自检
 
 ```bash
-python -m py_compile app/app.py     # 后端语法检查
-node --check <(sed -n '/<script>/,/<\/script>/p' app/workbench.html)  # 前端脚本检查（简化写法）
-node _redesign_smoke.js             # 前端结构与关键函数冒烟测试
+python -m py_compile app/app.py      # 后端语法检查
+node _redesign_smoke.js              # 前端结构、转义与关键函数冒烟测试
 curl http://127.0.0.1:8787/api/health
+
+# 如需单独对前端脚本做语法检查（跨平台写法）
+python -c "import re;h=open('app/workbench.html',encoding='utf-8').read();s=re.findall(r'<script[^>]*>([\s\S]*?)</script>',h)[0];open('_main.js','w',encoding='utf-8').write(s)"
+node --check _main.js
 ```
 
 ## 八、仓库不包含什么
