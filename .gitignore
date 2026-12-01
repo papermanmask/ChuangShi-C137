@@ -1,30 +1,38 @@
-# 凭据与运行期数据（绝不入库）
+# ===== 凭据（绝不入库）=====
 key.enc
-*.enc
-*.key
+.inkos_key.enc
+
+# ===== 环境变量 =====
+# 默认忽略，仅放行仓库内两份占位配置（不含真实 Key）
 .env
 .env.*
-*.db
-*.db-wal
-*.db-shm
-*.log
+!project/.env
+!engine/dream-crystal/.env
+
+# ===== 运行期数据 =====
+logs/
 usage.json
 usage_ledger.json
 proxy.log
+*.log
+*.db
+*.db-wal
+*.db-shm
+memory.db
 
-# 本地备份 / 缓存 / 运行时
+# ===== 本地备份 / 缓存 =====
 *.bak
 *.bak_*
 *.pre_*
+app.bak_*/
 __pycache__/
 *.pyc
-node_modules/
-runtime/
-logs/
-app.bak_*/
 
-# 创作数据与大体积素材（本地保留，不随公开仓库分发）
+# ===== 创作数据（本地保留，不随公开仓库分发）=====
 project/books/
 project/state/
 project/.trash/
-app/assets/
+
+# ===== 调试符号与 source map（运行时不需要，减小体积）=====
+*.pdb
+*.map

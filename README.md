@@ -3,6 +3,9 @@
 > 装在自己电脑上的长篇小说创作台：AI 帮你推演剧情、写和改章节、盯住世界观与伏笔，
 > 并实时算清每次调用花了多少钱。内容与密钥都留在本机。
 
+**开箱即用**：便携 Python、Node 运行时、引擎依赖、3D 行星贴图与神龙模型都已打包在仓库里。
+下载解压后，配置一次 API Key，双击即可启动，**不需要安装 Python、Node 或任何依赖**。
+
 这份说明分两半：**前半部分给写作者**（怎么装、每个功能怎么点）；
 **后半部分给技术读者**（架构、技术栈、关键实现）。按需跳读即可。
 
@@ -12,7 +15,7 @@
 
 - [一、这是什么](#一这是什么)
 - [二、能做什么](#二能做什么)
-- [三、快速开始（约 10 分钟）](#三快速开始约-10-分钟)
+- [三、快速开始（3 步）](#三快速开始3-步)
 - [四、各功能怎么用](#四各功能怎么用)
 - [五、部署方案](#五部署方案)
 - [六、常见问题](#六常见问题)
@@ -38,8 +41,7 @@
 
 - 所有内容保存在你自己电脑的 `project/books/` 目录，不上传云端；
 - API Key 用 Windows 账户加密保存在 `app/key.enc`，换电脑或换账户需要重新配置；
-- **本仓库是源码版**：不包含便携运行时、引擎依赖、书本数据和大体积素材。
-  所以第一次使用需要自己装一个 Python（见下一节），且仓库里**没有任何书本内容**。
+- **仓库不含任何书本内容与密钥**，第一次打开是空书架，需要自己新建一本（见快速开始第 3 步）。
 
 ## 二、能做什么
 
@@ -56,52 +58,35 @@
 | **用量花费** | 每次调用折合多少钱、当前余额 | 控制成本 |
 | **回收站** | 删除的书与章节可恢复 | 误删之后 |
 
-## 三、快速开始（约 10 分钟）
+## 三、快速开始（3 步）
 
-### 第 1 步：安装 Python（只需一次）
+### 第 1 步：下载并解压
 
-- 打开 <https://www.python.org/downloads/>，下载 **3.10 以上**版本（推荐 3.12 / 3.13）；
-- 安装时勾选 **Add python.exe to PATH**；
-- 验证：打开「命令提示符」，输入 `python --version`，能看到版本号即可。
+- 在仓库页面点 **Code → Download ZIP**，下载后解压到**桌面或 D 盘**这类普通目录；
+- 仓库约 470MB，下载需要一点耐心；熟悉 Git 的话也可以
+  `git clone --depth 1 https://github.com/papermanmask/ChuangShi-C137.git`。
 
-> 创世后端只用了 Python 标准库，**不需要 `pip install` 任何东西**。
+> 不要解压到 `C:\Program Files` 这类需要管理员权限的目录，否则写入书稿会失败。
 
-### 第 2 步：拿到代码
+### 第 2 步：配置 API Key
 
-- 在仓库页面点 **Code → Download ZIP**，解压到任意目录（路径带中文没问题）；
-- 或者 `git clone https://github.com/papermanmask/ChuangShi-C137.git`。
+双击根目录的 **`配置密钥.bat`**，粘贴你的 DeepSeek API Key（`sk-` 开头）并回车。
 
-### 第 3 步：启动
+Key 获取：<https://platform.deepseek.com> → API Keys → 创建。账户需要有余额。
 
-打开命令提示符，进入解压目录里的 `app` 文件夹并运行：
+> 也可以跳过这一步，先启动工作台，在左下角「密钥」右侧点 **🔑** 输入，效果相同。
+> 密钥用本机 Windows 账户加密保存，不落明文；换电脑或换账户需要重新配置。
 
-```bat
-cd /d 你解压的目录\app
-python app.py
-```
+### 第 3 步：启动并新建第一本书
 
-看到 `[monitor] listening on http://127.0.0.1:8787` 就表示启动成功。**这个窗口不要关**，
-关掉服务就停了。
+1. 双击根目录的 **`一键启动.bat`**；
+2. 浏览器会自动打开 `http://localhost:8787/workbench`（没自动打开就手动访问）；
+3. 点左侧 **＋ 新建书本**，按弹出的访谈问题回答（题材、主角、核心冲突等）。
 
-> 根目录的 `一键启动.bat` 会去找 `runtime\python\python.exe`（完整交付包内置的运行时）。
-> 本仓库没有这个目录，所以源码版请用上面的命令行方式；想恢复「双击即用」见[方案 D](#方案-d做成双击即用的完整包)。
+启动窗口可以最小化，但**不要关闭**——关掉服务就停了。之后每次使用，双击 `一键启动.bat` 即可。
 
-### 第 4 步：打开工作台
-
-浏览器访问 **<http://localhost:8787/workbench>**
-（打不开就换成 `http://127.0.0.1:8787/workbench`）。
-
-### 第 5 步：配置 API Key
-
-- **方式一（推荐）**：工作台左下角「密钥」右侧的 **🔑** 按钮，粘贴 `sk-` 开头的 Key，保存后立即生效；
-- **方式二**：双击 `配置密钥.bat`（同样依赖 `runtime\python`，源码版不可用）。
-
-Key 获取：<https://platform.deepseek.com> → API Keys → 创建。账户需要有余额，余额为 0 时调用会失败。
-
-### 第 6 步：新建第一本书
-
-左侧点 **＋ 新建书本**，按弹出的访谈问题回答（题材、主角、核心冲突等）。
-生成后就能在「总览」里看到这本书。仓库不自带书本，所以第一次打开是空的，这是正常的。
+> 如果 Windows 提示「Windows 已保护你的电脑」或杀毒软件报警：这是因为内置的
+> `python.exe` / `node.exe` 没有商业签名，点「更多信息 → 仍要运行」，或把整个文件夹加入信任区。
 
 ## 四、各功能怎么用
 
@@ -194,25 +179,28 @@ Key 获取：<https://platform.deepseek.com> → API Keys → 创建。账户需
 
 ## 五、部署方案
 
-### 方案 A：Windows 本机（推荐）
+### 方案 A：Windows 本机双击即用（推荐）
 
-1. 装 Python 3.10+（见快速开始第 1 步）；
-2. `cd app && python app.py`；
-3. 浏览器打开 <http://localhost:8787/workbench>。
+仓库已内置全部运行环境，不需要安装任何软件：
 
-想让开机自动运行，可以把 `python app.py` 做成快捷方式放进启动目录，或用任务计划程序。
+1. Download ZIP → 解压到普通目录；
+2. 双击 `配置密钥.bat`，粘贴 API Key；
+3. 双击 `一键启动.bat`，浏览器自动打开。
 
-### 方案 B：其他系统 / 命令行
+想让开机自动运行：右键 `一键启动.bat` → 发送到 → 桌面快捷方式，再把快捷方式放进
+`shell:startup`（Win+R 输入即可打开启动文件夹）。
 
-macOS、Linux 同理，只要装了 Python 3.10+：
+### 方案 B：命令行启动（调试或自定义时用）
 
-```bash
-cd app
-python3 app.py
+如果内置运行时损坏，或想用系统 Python：
+
+```bat
+cd /d 解压目录\app
+python app.py
 ```
 
-前端与后端都是跨平台的，没有 Windows 专属依赖（密钥加密走 DPAPI 的部分仅 Windows 可用；
-在其他系统上建议直接在网页里配置 Key）。
+macOS / Linux 用 `python3 app.py`。前端与后端跨平台；密钥的 DPAPI 加密仅 Windows 可用，
+其他系统建议直接在网页里配置 Key。
 
 ### 方案 C：局域网或服务器
 
@@ -223,40 +211,34 @@ python3 app.py
 3. 用 `http://本机IP:8787/workbench` 访问。
 
 **注意：服务本身没有登录与鉴权，任何能访问到端口的人都能读写你的书稿与密钥代理。
-不要直接暴露到公网。** 如果确实需要远程访问，请在前面加一层反向代理
-（Nginx/Caddy）并配置 HTTPS 与 Basic Auth，或只通过内网/VPN 访问。
+不要直接暴露到公网。** 如确需远程访问，请在前面加反向代理（Nginx/Caddy）
+并配置 HTTPS 与 Basic Auth，或只通过内网/VPN 访问。
 
-### 方案 D：做成「双击即用」的完整包
+### 方案 D：改用系统运行时（可选）
 
-`一键启动.bat` 与 `配置密钥.bat` 期望下面这些相对路径存在：
+如果不想用仓库内置的便携运行时，可以把 `一键启动.bat` 里的两行改成系统路径：
 
-```
-创世-C137/
-├── runtime/python/python.exe     # 便携 Python
-├── runtime/node/                 # 便携 Node
-├── engine/node_modules/          # 引擎依赖
-├── app/assets/                   # 3D 贴图与模型（可选）
-└── project/books/                # 书本数据（自建）
+```bat
+set "PY=C:\Python313\python.exe"
+set "NODE=C:\Program Files\nodejs"
 ```
 
-补齐方式：
-
-- **Python**：下载 Windows embeddable package 解压到 `runtime/python/`，或把 `一键启动.bat`
-  里的 `set "PY=..."` 改成系统 Python 的路径；
-- **Node**：安装 Node 18+ 后，在 `engine/` 下执行 `npm install`；
-- **素材**：`app/assets/` 不随仓库分发，缺少时只是 3D 星球/神龙不显示，其它功能正常。
+同时确保 `engine/node_modules` 存在（仓库已包含；重装依赖则在 `engine/` 下执行 `npm install`）。
 
 ### 端口与依赖
 
 | 项目 | 说明 |
 |---|---|
 | 默认端口 | 8787（`app/config.json` 的 `port`；改了要同步改 `一键启动.bat` 的 `PORT`） |
-| 后端依赖 | 无，Python 标准库 |
-| 引擎依赖 | Node.js 18+，`npm install`（`@actalk/inkos`） |
-| 磁盘占用 | 代码与前端库约 26MB；补齐素材再加约 58MB；书本数据按实际大小 |
+| 内置运行时 | Python 3.13（`runtime/python`）、Node 22（`runtime/node`） |
+| 内置依赖 | `engine/node_modules`（`@actalk/inkos` 全量） |
+| 磁盘占用 | 约 470MB（含运行时、依赖、3D 素材与前端库）；书本数据按实际大小 |
 | 网络 | 需要能访问 `api.deepseek.com` |
 
 ## 六、常见问题
+
+**双击 `一键启动.bat` 一闪而过 / 提示找不到 python**
+确认解压完整，`runtime\python\python.exe` 存在。若被杀毒软件隔离，把整个文件夹加入信任区后重新解压。
 
 **浏览器打不开工作台（404 / 无法访问）**
 先确认启动窗口还在运行，并执行 `curl http://127.0.0.1:8787/api/health` 看是否返回 `ok`。
@@ -276,10 +258,10 @@ DPAPI 加密与本机账户绑定，重新配置一次 Key 即可。
 仓库不包含书本数据。点 **＋ 新建书本** 创建，或把旧的 `project/books/` 拷回来。
 
 **3D 星球 / 神龙不显示**
-缺少 `app/assets/` 素材目录。补齐后刷新即可，其它功能不受影响。
+确认 `app/assets/` 目录存在且完整（仓库已内置约 48MB 素材）。若被解压工具跳过，重新解压该目录。
 
 **引擎相关功能报错**
-`engine/node_modules` 未安装。在 `engine/` 下执行 `npm install`。
+确认 `engine/node_modules` 存在（仓库已内置）。若缺失，在 `engine/` 下执行 `npm install`。
 
 ## 七、给技术读者：架构与实现
 
@@ -311,6 +293,8 @@ DPAPI 加密与本机账户绑定，重新配置一次 Key 即可。
   真实 Key 只在 `app.py` 进程内存里存在，从不写入日志或前端。
 - **引擎隔离**：引擎进程拿到的是占位 Key（`sk-local-proxy-placeholder`），
   所有 LLM 请求都经 `127.0.0.1:8787` 代理转发，因此计费与密钥保护是同一道关口。
+- **环境变量**：`project/.env` 与 `engine/dream-crystal/.env` 只含占位配置，
+  真实 Key 不写入这两个文件。
 - **数据**：Markdown 正文 + JSON 状态 + 引擎自带的 SQLite 记忆库，没有外部数据库。
 - **网络边界**：服务只绑定回环地址，没有鉴权；跨机访问必须自行加反代与认证。
 
@@ -327,18 +311,21 @@ DPAPI 加密与本机账户绑定，重新配置一次 Key 即可。
 - **可视化只读**：`/api/viz` 全部是只读聚合，零 LLM 调用、不产生费用。
 - **前端零构建**：`workbench.html` 是单个 HTML 文件（约 400KB），改完刷新即生效，
   适合本地快速迭代；代价是文件较大、没有模块化。
+- **运行时查找顺序**：`app.py` 先找 WorkBuddy 托管 Node，再找 `runtime/node`，最后用 PATH；
+  因此便携运行时与系统安装可以共存。
 
 ### 7.4 技术栈
 
 | 层 | 选型 |
 |---|---|
-| 后端 | Python 3.10+ 标准库 `http.server`（ThreadingHTTPServer），无第三方包 |
+| 后端 | Python 3.13 标准库 `http.server`（ThreadingHTTPServer），无第三方包 |
 | 前端 | 原生 HTML / CSS / JavaScript，单文件 SPA，无打包器 |
 | 图表 | Chart.js 4.6.1、ECharts 6.1.0、Cytoscape 3.34.4、Three.js r160 |
-| 引擎 | Node.js 18+、`@actalk/inkos ^1.7.1` |
+| 引擎 | Node.js 22、`@actalk/inkos ^1.7.1` |
 | 模型 | DeepSeek（默认 `deepseek-v4-flash`，可在 `config.json` 调整价格表） |
 | 加密 | Windows DPAPI（`crypto_dpapi.py`） |
 | 存储 | 文件系统：Markdown + JSON + SQLite（引擎侧） |
+| 3D | Three.js r160 + GLTF 神龙模型 + 2K 行星贴图 |
 
 ### 7.5 目录结构
 
@@ -354,17 +341,25 @@ DPAPI 加密与本机账户绑定，重新配置一次 Key 即可。
 │   ├── gen_chapters.py      章节生成辅助
 │   ├── config.json          端口 / 汇率 / 价格表
 │   ├── sop_rules.json       SOP 作战室规则
-│   └── vendor/              前端依赖（含各自 LICENSE）
+│   ├── vendor/              前端依赖（含各自 LICENSE）
+│   └── assets/              3D 行星贴图与神龙模型（约 48MB）
 ├── engine/
+│   ├── node_modules/        引擎依赖（全量，约 250MB）
 │   ├── proxy.py             引擎侧代理辅助
 │   ├── dashboard.html       引擎仪表盘
 │   ├── validate_key.py      Key 校验
 │   ├── inkos_run.bat        引擎启动脚本
 │   └── package.json         引擎依赖声明
-├── project/inkos.json       项目配置模板
+├── runtime/
+│   ├── python/              便携 Python 3.13（约 53MB，已剔除 .pdb）
+│   └── node/                便携 Node 22（约 95MB）
+├── project/
+│   ├── inkos.json           项目配置模板
+│   ├── .env                 LLM 占位配置（不含真实 Key）
+│   └── books/               书本数据（本地生成，不入库）
 ├── _redesign_smoke.js       前端冒烟自检
-├── 一键启动.bat             完整包启动脚本（需 runtime/）
-└── 配置密钥.bat             完整包密钥配置（需 runtime/）
+├── 一键启动.bat             双击启动（使用内置 runtime）
+└── 配置密钥.bat             双击配置 API Key（使用内置 runtime）
 ```
 
 ### 7.6 开发与自检
@@ -381,20 +376,17 @@ node --check _main.js
 
 ## 八、仓库不包含什么
 
-为控制体积与保护隐私，以下内容**不随仓库分发**，需要本地自行准备：
-
 | 内容 | 说明 |
 |---|---|
 | `app/key.enc`、`engine/.inkos_key.enc` | 加密密钥，仓库不含任何凭据 |
-| `project/.env`、`engine/dream-crystal/.env` | 环境变量 |
-| `project/books/` | 书本正文、状态、记忆库与快照 |
+| `project/books/` | 书本正文、状态、记忆库与快照（本地生成） |
 | `logs/`、`usage*.json` | 运行日志与用量记录 |
 | `*.bak_*` | 本地备份 |
-| `app/assets/` | 3D 行星贴图与神龙模型（约 58MB） |
-| `runtime/` | 便携 Python / Node 运行时 |
-| `engine/node_modules/` | 引擎依赖，需 `npm install` |
+| `*.pdb`、`*.map` | 调试符号与 source map，运行时不需要，已从仓库剔除以减小体积 |
+
+运行时、引擎依赖、3D 素材与环境变量占位配置**均已包含**。
 
 ## 九、许可
 
 本仓库未声明开源许可证。第三方前端库的授权见 `app/vendor/LICENSE.*`；
-引擎 `@actalk/inkos` 遵循其自身许可。
+引擎 `@actalk/inkos` 遵循其自身许可；内置 Python / Node 运行时遵循各自官方许可。
